@@ -10,6 +10,7 @@ Ad-free hub of small pastime games. Plain HTML/CSS/JS, no build step.
 - `games/lanterns.js`: lights-out style; Hint derived from the generating taps.
 - `games/threads.js`: connect matching beads, fill every square; levels cut from a random full-grid path.
 - `games/sudoku.js`: generated puzzles with a unique solution, notes, undo, slip highlighting.
+- `games/inlay.js`: piece-packing puzzle; boards cut into random pieces (always solvable), exact-fit search for Hint, four difficulties.
 - `games/upcoming.js`: "coming soon" tiles.
 
 Shared helpers on `Hub`: `rng(seed)` (seeded random, so level N is always the same), `back` (top-bar back button), `PALETTE`, `fmt`, `esc`.
