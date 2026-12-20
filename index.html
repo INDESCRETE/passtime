@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Passtime Games</title>
+<!-- Home Screen: icon, name, and full-screen launch -->
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Passtime">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f4e9dc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1512" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="hub" class="hub">
+  <header class="mast">
+    <div class="mark" aria-hidden="true"><i class="t" style="--g:#2f5bd3"></i><i class="t" style="--g:#e2557a"></i><i class="t" style="--g:#f0b429"></i><i class="t" style="--g:#16a394"></i></div>
+    <div>
+      <h1>Passtime</h1>
+      <p>Simple games for spare minutes. No ads, no sign-up.</p>
+    </div>
+  </header>
+  <section id="shelf" class="shelf" aria-label="Games"></section>
+  <p class="foot">Scores and games in progress are kept on this device only.</p>
+</main>
+<main id="stage" hidden></main>
+
+<!-- Core: registry, router, storage. Each game is one file that calls Hub.register(). -->
+<script src="hub.js"></script>
+<script src="games/tessera.js"></script>
+<script src="games/pour.js"></script>
+<script src="games/lanterns.js"></script>
+<script src="games/threads.js"></script>
+<script src="games/sudoku.js"></script>
+<script src="games/upcoming.js"></script>
+<script>Hub.start()</script>
+</body>
+</html>
