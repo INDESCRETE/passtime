@@ -118,7 +118,7 @@ a.tile:active{transform:translateY(3px)}
 .tboard .bead.ok{stroke:#fff;stroke-width:.09}
 
 /* Sudoku */
-.sboard{width:min(100%,480px,calc(100vh - 300px));width:min(100%,480px,calc(100svh - 300px));min-width:280px;aspect-ratio:1;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));background:var(--card);border:3px solid var(--ink);border-radius:12px;overflow:hidden}
+.sboard{--rest:calc(250px + env(safe-area-inset-top) + env(safe-area-inset-bottom));width:min(100%,480px,calc(100vh - var(--rest)));width:min(100%,480px,calc(100svh - var(--rest)));min-width:280px;aspect-ratio:1;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));background:var(--card);border:3px solid var(--ink);border-radius:12px;overflow:hidden}
 .sc{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;padding:0;display:grid;place-items:center;font:500 clamp(18px,5.4vw,28px)/1 Fredoka,Nunito,sans-serif;color:var(--pen);cursor:pointer}
 .sc:nth-child(9n){border-right:0}
 .sc:nth-child(n+73){border-bottom:0}
@@ -128,7 +128,16 @@ a.tile:active{transform:translateY(3px)}
 .sc.peer{background:color-mix(in srgb,#2f5bd3 9%,transparent)}
 .sc.same{background:color-mix(in srgb,#2f5bd3 22%,transparent)}
 .sc.sel{background:color-mix(in srgb,#f0b429 45%,transparent)}
-.sc.bad{color:light-dark(#d42a2a,#ff7a7a);background:color-mix(in srgb,#d42a2a 14%,transparent)}
+.sc.bad{color:light-dark(#d42a2a,#ff7a7a);background:color-mix(in srgb,#d42a2a 24%,transparent)}
+.sc.clash{background:color-mix(in srgb,#d42a2a 24%,transparent)}
+.sc.tip{box-shadow:inset 0 0 0 3px var(--clay)}
+.sc.lock{animation:sulock .3s ease-out}
+.sc.shake{animation:sushake .35s ease-in-out}
+@keyframes sulock{from{transform:scale(1.35)}}
+@keyframes sushake{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-3px)}}
+@media(prefers-reduced-motion:reduce){.sc.lock,.sc.shake{animation:none}}
+.sutools{width:min(100%,480px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sutools .btn{padding:0 4px;white-space:nowrap}
 .nt{display:grid;grid-template-columns:repeat(3,1fr);width:100%;height:100%;padding:2px}
 .nt i{font:700 clamp(8px,2.2vw,12px)/1 Nunito,sans-serif;font-style:normal;color:var(--soft);display:grid;place-items:center}
 .pad{width:min(100%,480px);display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}
