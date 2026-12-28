@@ -29,12 +29,13 @@
     </div>
   </header>
   <section id="shelf" class="shelf" aria-label="Games"></section>
-  <p class="foot">Scores and games in progress are kept on this device only.</p>
+  <p class="foot" id="foot">Scores and games in progress are kept on this device only.</p>
 </main>
 <main id="stage" hidden></main>
 
 <!-- Core: registry, router, storage. Each game is one file that calls Hub.register(). -->
 <script src="hub.js"></script>
+<script src="cloud-save.js"></script>
 <script src="games/tessera.js"></script>
 <script src="games/pour.js"></script>
 <script src="games/lanterns.js"></script>
@@ -42,6 +43,6 @@
 <script src="games/sudoku.js"></script>
 <script src="games/inlay.js"></script>
 <script src="games/upcoming.js"></script>
-<script>Hub.start()</script>
+<script>CloudSave.restore().then(Hub.start)</script>
 </body>
 </html>

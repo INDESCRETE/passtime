@@ -5,10 +5,19 @@
    Entries without mount() are listed as "coming soon". */
 {
   const NS = 'passtime:';
+  // Values the browser refused to store. Keeps a game going for this visit when storage is blocked or full.
+  const unsaved = new Map();
   const Store = {
-    get(k, f) { try { const v = localStorage.getItem(NS + k); return v == null ? f : JSON.parse(v); } catch (e) { return f; } },
-    set(k, v) { try { localStorage.setItem(NS + k, JSON.stringify(v)); } catch (e) {} },
-    del(k) { try { localStorage.removeItem(NS + k); } catch (e) {} }
+    get(k, f) {
+      try { const v = unsaved.has(k) ? unsaved.get(k) : localStorage.getItem(NS + k); return v == null ? f : JSON.parse(v); } catch (e) { return f; }
+    },
+    set(k, v) {
+      const s = JSON.stringify(v);
+      try { localStorage.setItem(NS + k, s); unsaved.delete(k); } catch (e) { unsaved.set(k, s); }
+    },
+    del(k) { unsaved.delete(k); try { localStorage.removeItem(NS + k); } catch (e) {} },
+    // Can this browser keep anything after the page closes?
+    works() { try { localStorage.setItem(NS + 'probe', '1'); localStorage.removeItem(NS + 'probe'); return true; } catch (e) { return false; } }
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = n => Number(n || 0).toLocaleString();
@@ -66,6 +75,9 @@
     PALETTE: ['#2f5bd3', '#f0b429', '#16a394', '#e2557a', '#ec7a2d', '#8b5cf6', '#7cc242', '#45c4e8', '#8a5a3c', '#e8e2d6'],
     register(g) { games.push(g); },
     start() {
+      if (!Store.works() && !window.CloudSave.on) document.getElementById('foot').textContent = "This browser isn't letting Passtime save, so games will be lost when you close it. Turning off Private Browsing usually fixes this.";
+      // Ask the browser not to clear saves when it tidies up old sites.
+      try { navigator.storage.persist().catch(() => {}); } catch (e) {}
       const boot = d => {
         hot = d || {};
         window.addEventListener('hashchange', route);
