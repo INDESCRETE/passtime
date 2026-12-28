@@ -136,4 +136,22 @@ a.tile:active{transform:translateY(3px)}
 .pad b{font:600 24px/1 Fredoka,Nunito,sans-serif;color:var(--pen)}
 .pad small{font-size:11px;color:var(--soft);line-height:1}
 
-@media(prefers-reduced-motion:reduce){.toast.show,.cell.pop,.lan.tip::after{animation:none}.cell.pop{opacity:0}}
+/* Inlay */
+.ingame{gap:8px}
+.indiff{width:min(100%,480px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.indiff .btn{min-height:36px;padding:0 6px;font-size:14px;border-radius:12px}
+.inboard{--ar:1;width:min(100%,520px,calc((100vh - 400px) * var(--ar)));width:min(100%,520px,calc((100svh - 400px) * var(--ar)));min-width:240px;aspect-ratio:var(--ar);padding:6px;background:var(--grout);border-radius:18px;box-shadow:0 6px 0 color-mix(in srgb,var(--grout) 60%,#000);box-sizing:content-box;max-width:calc(100% - 12px)}
+.inboard svg{display:block;width:100%;height:100%;touch-action:none}
+.inboard .well{fill:var(--well)}
+.inflash{animation:inglow .45s ease-in-out 3 alternate}
+@keyframes inglow{to{opacity:.35}}
+.intools{gap:8px}
+.intools .btn{gap:4px;grid-auto-flow:column;font-size:15px}
+.intools svg{width:18px;height:18px}
+.intray{width:min(100%,520px);flex:1;min-height:110px;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:6px;touch-action:none}
+.inslot{border:0;padding:0;border-radius:14px;background:color-mix(in srgb,var(--card) 55%,transparent);display:grid;place-items:center;cursor:grab;touch-action:none}
+.inslot.sel{box-shadow:inset 0 0 0 2px var(--ink)}
+.inslot svg{display:block;pointer-events:none}
+.inghost{position:fixed;left:0;top:0;pointer-events:none;z-index:9;will-change:transform;filter:drop-shadow(0 10px 8px rgba(0,0,0,.35))}
+
+@media(prefers-reduced-motion:reduce){.toast.show,.cell.pop,.lan.tip::after,.inflash{animation:none}.cell.pop{opacity:0}}
