@@ -4,6 +4,7 @@ Ad-free hub of small pastime games. Plain HTML/CSS/JS, no build step.
 
 - `index.html`: hub page; lists one `<script>` per game.
 - `hub.js`: registry, `#hash` router, localStorage wrapper. Nothing game-specific.
+- `cloud-save.js`: used only when the page runs as a claude.ai artifact, where browser storage can't be relied on. Mirrors every save to the artifact's database (needs the `db` and `user` capabilities). Does nothing on the normal site.
 - `style.css`: shared look (glazed `.t` tile, `.btn`, `.game`, `.bar`, `.score`, overlay `.card`).
 - `games/tessera.js`: block-placement puzzle (8x8, clear rows/columns).
 - `games/pour.js`: colour-sorting glasses, levels checked solvable by a small search.
